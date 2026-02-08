@@ -1,0 +1,8 @@
+google-genai
+PyPDF2
+scikit-learn
+numpy
+python-dotenv
+pymupdf4llm
+sentence-transformers
+arxiv

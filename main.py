@@ -16,7 +16,7 @@ def query_documents(user_query, pdfs):
     """Query your local PDF documents."""
     print(f"\n{'='*60}")
     print(f"SEARCHING IN {len(pdfs)} DOCUMENT(S)...")
-    print(f"{'='*60}")
+    # print(f"{'='*60}")
     
     all_context_chunks = []
     
@@ -28,10 +28,19 @@ def query_documents(user_query, pdfs):
         # Route query to relevant sections
         routed_sections = route_query(user_query, sections)
         
+        # 🔍 DEBUG: Show routing results
+        pdf_name = pdf_path.split('/')[-1]
+        print(f"  📄 {pdf_name}: {len(routed_sections)} sections routed from {len(sections)} total")
+        
         # Chunk the content
         for section in routed_sections:
             chunks = chunk_text(section["content"])
             all_context_chunks.extend(chunks)
+            print(f"    ├─ {section['section']}: {len(chunks)} chunks")
+    
+    # 🔍 DEBUG: Show total chunks before retrieval
+    print(f"\n  🔍 Total chunks collected: {len(all_context_chunks)}")
+    print(f"  🎯 Retrieving top {9} most relevant chunks...")
     
     # Retrieve top relevant chunks across ALL documents
     top_chunks = retrieve_relevant_chunks(
@@ -65,7 +74,7 @@ def search_arxiv_papers(query):
 def main():
     """Main interactive loop."""
     # Load PDFs once at startup
-    print("\n" + "="*60)
+    # print("\n" + "="*60)
     print("   DOCUMENT Q&A AI AGENT")
     print("   Powered by Gemini 2.5 Flash")
     print("="*60)

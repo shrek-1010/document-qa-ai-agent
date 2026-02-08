@@ -302,8 +302,8 @@ A video demonstration (`.mp4`) showcasing all features is included with this sub
 
 ## 👨‍💻 Developer
 
-**[Your Name]**  
-B.Tech 2026 | Greater Noida Institute  
+**[Thirumal Harshitha]**  
+B.Tech 2026 | Gurunanak institute of technical campus  
 Applying for: Junior AI Engineer at Stochastic Inc.
 
 ---

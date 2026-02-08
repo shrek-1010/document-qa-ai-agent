@@ -12,7 +12,7 @@ def route_query(query: str, sections: list):
         for section in sections:
             if section["section"].lower() in query_lower:
                 return [section]
-        return sections[:1]
+        return sections
 
     # 2. Direct lookup queries
     if any(word in query_lower for word in lookup_keywords):
